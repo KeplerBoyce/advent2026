@@ -17,6 +17,7 @@ const all_days: List(Day) = [
 ]
 
 fn run_day(day: Day) -> Nil {
+  io.println("--- Running day " <> int.to_string(day.num) <> " ---")
   let assert Ok(input) = simplifile.read("inputs/day01.txt")
   io.println("Part 1: " <> day.part1(input) |> answer.map_answer)
   io.println("Part 2: " <> day.part2(input) |> answer.map_answer)
@@ -27,11 +28,8 @@ pub fn main() -> Nil {
     ["all"] -> list.each(all_days, run_day)
     [day_str] -> case int.parse(day_str) {
       Ok(n) -> case list.find(all_days, fn(d) { d.num == n }) {
-        Ok(day) -> {
-          io.println("--- Running day " <> int.to_string(day.num) <> " ---")
-          run_day(day)
-        }
-        Error(_) -> io.println("No implementation found for \"" <> day_str <> "\"")
+        Ok(day) -> run_day(day)
+        Error(_) -> io.println("No implementation found for day \"" <> day_str <> "\"")
       }
       Error(_) -> io.println("Failed to parse day argument \"" <> day_str <> "\" as integer")
     }
