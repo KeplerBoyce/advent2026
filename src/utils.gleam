@@ -1,0 +1,19 @@
+import gleam/string
+import gleam/list
+import gleam/dict.{type Dict}
+import gleam/option.{Some, None}
+
+pub fn lines(input: String) -> List(String) {
+  input |> string.trim_end |> string.split(on: "\n")
+}
+
+pub fn counts_dict(items: List(a)) -> Dict(a, Int) {
+  list.fold(over: items, from: dict.new(), with: fn(counts, item) {
+    dict.upsert(in: counts, update: item, with: fn(existing) {
+      case existing {
+        Some(count) -> count + 1
+        None -> 1
+      }
+    })
+  })
+}

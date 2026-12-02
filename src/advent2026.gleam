@@ -2,7 +2,7 @@ import gleam/io
 import gleam/int
 import gleam/list
 import days/day01
-import utils/answer
+import answer
 import simplifile
 import argv
 
