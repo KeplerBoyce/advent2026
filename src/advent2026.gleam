@@ -2,6 +2,17 @@ import gleam/io
 import gleam/int
 import gleam/list
 import days/day01
+import days/day02
+import days/day03
+import days/day04
+import days/day05
+import days/day06
+import days/day07
+import days/day08
+import days/day09
+import days/day10
+import days/day11
+import days/day12
 import answer
 import simplifile
 import argv
@@ -13,7 +24,18 @@ type Day {
 }
 
 const all_days: List(Day) = [
-  Day(1, day01.part1, day01.part2)
+  Day(1, day01.part1, day01.part2),
+  Day(2, day02.part1, day02.part2),
+  Day(3, day03.part1, day03.part2),
+  Day(4, day04.part1, day04.part2),
+  Day(5, day05.part1, day05.part2),
+  Day(6, day06.part1, day06.part2),
+  Day(7, day07.part1, day07.part2),
+  Day(8, day08.part1, day08.part2),
+  Day(9, day09.part1, day09.part2),
+  Day(10, day10.part1, day10.part2),
+  Day(11, day11.part1, day11.part2),
+  Day(12, day12.part1, day12.part2),
 ]
 
 fn run_day(day: Day) -> Nil {
