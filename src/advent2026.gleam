@@ -2,13 +2,14 @@ import gleam/io
 import gleam/int
 import gleam/list
 import days/day01
+import utils/answer
 import simplifile
 import argv
 
-type Solution = fn(String) -> Int
+type SolutionFn = fn(String) -> answer.Answer
 
 type Day {
-  Day(num: Int, part1: Solution, part2: Solution)
+  Day(num: Int, part1: SolutionFn, part2: SolutionFn)
 }
 
 const all_days: List(Day) = [
@@ -17,8 +18,8 @@ const all_days: List(Day) = [
 
 fn run_day(day: Day) -> Nil {
   let assert Ok(input) = simplifile.read("inputs/day01.txt")
-  io.println("Part 1: " <> int.to_string(day.part1(input)))
-  io.println("Part 2: " <> int.to_string(day.part2(input)))
+  io.println("Part 1: " <> day.part1(input) |> answer.map_answer)
+  io.println("Part 2: " <> day.part2(input) |> answer.map_answer)
 }
 
 pub fn main() -> Nil {

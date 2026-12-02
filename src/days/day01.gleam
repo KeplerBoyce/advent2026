@@ -1,7 +1,9 @@
-pub fn part1(input: String) -> Int {
-  0
+import utils/answer
+
+pub fn part1(_input: String) -> answer.Answer {
+  answer.Todo
 }
 
-pub fn part2(input: String) -> Int {
-  0
+pub fn part2(_input: String) -> answer.Answer {
+  answer.Todo
 }
