@@ -20,29 +20,35 @@ import argv
 type SolutionFn = fn(String) -> answer.Answer
 
 type Day {
-  Day(num: Int, part1: SolutionFn, part2: SolutionFn)
+  Day(num: Int, filename: String, part1: SolutionFn, part2: SolutionFn)
 }
 
 const all_days: List(Day) = [
-  Day(1, day01.part1, day01.part2),
-  Day(2, day02.part1, day02.part2),
-  Day(3, day03.part1, day03.part2),
-  Day(4, day04.part1, day04.part2),
-  Day(5, day05.part1, day05.part2),
-  Day(6, day06.part1, day06.part2),
-  Day(7, day07.part1, day07.part2),
-  Day(8, day08.part1, day08.part2),
-  Day(9, day09.part1, day09.part2),
-  Day(10, day10.part1, day10.part2),
-  Day(11, day11.part1, day11.part2),
-  Day(12, day12.part1, day12.part2),
+  Day(1, "inputs/day01.txt", day01.part1, day01.part2),
+  Day(2, "inputs/day02.txt", day02.part1, day02.part2),
+  Day(3, "inputs/day03.txt", day03.part1, day03.part2),
+  Day(4, "inputs/day04.txt", day04.part1, day04.part2),
+  Day(5, "inputs/day05.txt", day05.part1, day05.part2),
+  Day(6, "inputs/day06.txt", day06.part1, day06.part2),
+  Day(7, "inputs/day07.txt", day07.part1, day07.part2),
+  Day(8, "inputs/day08.txt", day08.part1, day08.part2),
+  Day(9, "inputs/day09.txt", day09.part1, day09.part2),
+  Day(10, "inputs/day10.txt", day10.part1, day10.part2),
+  Day(11, "inputs/day11.txt", day11.part1, day11.part2),
+  Day(12, "inputs/day12.txt", day12.part1, day12.part2),
 ]
 
 fn run_day(day: Day) -> Nil {
   io.println("--- Running day " <> int.to_string(day.num) <> " ---")
-  let assert Ok(input) = simplifile.read("inputs/day01.txt")
-  io.println("Part 1: " <> day.part1(input) |> answer.map_answer)
-  io.println("Part 2: " <> day.part2(input) |> answer.map_answer)
+  case simplifile.read(day.filename) {
+    Ok(input) -> {
+      io.println("Part 1: " <> day.part1(input) |> answer.map_answer)
+      io.println("Part 2: " <> day.part2(input) |> answer.map_answer)
+    }
+    Error(_) -> {
+      io.println("No input found")
+    }
+  }
 }
 
 pub fn main() -> Nil {

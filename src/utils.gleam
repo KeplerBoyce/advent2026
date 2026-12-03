@@ -7,6 +7,10 @@ pub fn lines(input: String) -> List(String) {
   input |> string.trim_end |> string.split(on: "\n")
 }
 
+pub fn chars(input: String) -> List(String) {
+  input |> string.trim_end |> string.to_graphemes
+}
+
 pub fn counts_dict(items: List(a)) -> Dict(a, Int) {
   list.fold(over: items, from: dict.new(), with: fn(counts, item) {
     dict.upsert(in: counts, update: item, with: fn(existing) {
