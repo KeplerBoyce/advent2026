@@ -6,7 +6,8 @@ import gleam/bool
 import gleam/list
 import gleam/dict.{type Dict}
 
-type TreeMap = Dict(#(Int, Int), Nil)
+type Coord = #(Int, Int)
+type TreeMap = Dict(Coord, Nil)
 
 type Loc {
   Loc(row: Int, col: Int, size: Int)
@@ -77,6 +78,38 @@ pub fn part1(input: String) -> answer.Answer {
   |> answer.Int
 }
 
-pub fn part2(_input: String) -> answer.Answer {
-  answer.Todo
+/// Check if location given by 2 corners has a tilted tree square
+fn check_tilted_loc(map: TreeMap, rows: Int, cols: Int, c1: Coord, c2: Coord) -> Bool {
+  let in_bounds = fn(coord: Coord) {
+    coord.0 >= 0 && coord.0 < rows && coord.1 >= 0 && coord.1 < cols
+  }
+  let dr = c2.0 - c1.0
+  let dc = c2.1 - c1.1
+  let c3 = #(c1.0 + dc, c1.1 - dr)
+  let c4 = #(c2.0 + dc, c2.1 - dr)
+
+  in_bounds(c3) && in_bounds(c4) && dict.has_key(map, c3) && dict.has_key(map, c4)
+}
+
+pub fn part2(input: String) -> answer.Answer {
+  let map = tree_map(input)
+  let #(rows, cols) = dims(input)
+  let tree_coords = dict.keys(map)
+
+
+  let tree_pairs = {
+    use c1 <- list.flat_map(tree_coords)
+    use c2 <- list.filter_map(tree_coords)
+    // Ensure that corners are different and second is down-right of first
+    use <- bool.guard(when: c1 == c2 || c1.0 >= c2.0 || c1.1 > c2.1, return: Error(Nil))
+    Ok(#(c1, c2))
+  }
+  {
+    use acc, pair <- list.fold(over: tree_pairs, from: 0)
+    case check_tilted_loc(map, rows, cols, pair.0, pair.1) {
+      True -> acc + 1
+      False -> acc
+    }
+  }
+  |> answer.Int
 }
