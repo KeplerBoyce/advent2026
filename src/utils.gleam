@@ -1,3 +1,4 @@
+import gleam/int
 import gleam/string
 import gleam/list
 import gleam/dict.{type Dict}
@@ -20,4 +21,8 @@ pub fn counts_dict(items: List(a)) -> Dict(a, Int) {
       }
     })
   })
+}
+
+pub fn range(from start: Int, to end: Int) -> List(Int) {
+  int.range(from: end-1, to: start-1, with: [], run: list.prepend)
 }
