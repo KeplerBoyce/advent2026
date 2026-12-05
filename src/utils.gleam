@@ -26,3 +26,7 @@ pub fn counts_dict(items: List(a)) -> Dict(a, Int) {
 pub fn range(from start: Int, to end: Int) -> List(Int) {
   int.range(from: end-1, to: start-1, with: [], run: list.prepend)
 }
+
+pub fn enumerate(list: List(a)) -> List(#(Int, a)) {
+  list.index_map(list, fn(item, idx) { #(idx, item) })
+}
