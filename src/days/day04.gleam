@@ -45,6 +45,9 @@ pub fn part1(input: String) -> answer.Answer {
   |> answer.Int
 }
 
-pub fn part2(_input: String) -> answer.Answer {
-  answer.Todo
+pub fn part2(input: String) -> answer.Answer {
+  utils.lines(input)
+  |> string.concat
+  |> min_length
+  |> answer.Int
 }
