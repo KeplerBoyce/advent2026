@@ -1,11 +1,11 @@
 import answer
-import utils
-import gleam/string
-import gleam/list.{Continue, Stop}
-import gleam/int
 import gleam/bool
 import gleam/dict
+import gleam/int
+import gleam/list.{Continue, Stop}
 import gleam/result
+import gleam/string
+import utils
 
 fn check_length(barcode: String, len: Int) -> Bool {
   let chars = string.to_graphemes(barcode) |> utils.enumerate
@@ -15,9 +15,12 @@ fn check_length(barcode: String, len: Int) -> Bool {
     let key = int.modulo(idx, len)
 
     case dict.get(map, key) {
-      Ok(c) if c == char -> Ok(map) // Char matches earlier char
-      Ok(_) -> Error(Nil) // Char does not match earlier char
-      Error(_) -> Ok(dict.insert(map, key, char)) // Nothing seen yet for this idx
+      Ok(c) if c == char -> Ok(map)
+      // Char matches earlier char
+      Ok(_) -> Error(Nil)
+      // Char does not match earlier char
+      Error(_) -> Ok(dict.insert(map, key, char))
+      // Nothing seen yet for this idx
     }
   }
   |> result.is_ok()

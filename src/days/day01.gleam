@@ -1,8 +1,8 @@
 import answer
-import utils
+import gleam/dict
 import gleam/int
 import gleam/list
-import gleam/dict
+import utils
 
 pub fn part1(input: String) -> answer.Answer {
   let lines = utils.lines(input)

@@ -1,13 +1,16 @@
 import answer
-import utils
-import gleam/int
-import gleam/string
 import gleam/bool
-import gleam/list
 import gleam/dict.{type Dict}
+import gleam/int
+import gleam/list
+import gleam/string
+import utils
 
-type Coord = #(Int, Int)
-type TreeMap = Dict(Coord, Nil)
+type Coord =
+  #(Int, Int)
+
+type TreeMap =
+  Dict(Coord, Nil)
 
 type Loc {
   Loc(row: Int, col: Int, size: Int)
@@ -15,13 +18,15 @@ type Loc {
 
 /// Build map of (row, col) to Nil for locations with trees
 fn tree_map(input: String) -> TreeMap {
-  let lines = utils.lines(input)
-  |> list.index_map(fn(item, index) { #(index, item) })
+  let lines =
+    utils.lines(input)
+    |> list.index_map(fn(item, index) { #(index, item) })
 
   list.fold(over: lines, from: dict.new(), with: fn(map, line) {
     let #(row, line) = line
-    let chars = string.to_graphemes(line)
-    |> list.index_map(fn(item, index) { #(index, item) })
+    let chars =
+      string.to_graphemes(line)
+      |> list.index_map(fn(item, index) { #(index, item) })
 
     list.fold(over: chars, from: map, with: fn(map, char) {
       let #(col, char) = char
@@ -79,7 +84,13 @@ pub fn part1(input: String) -> answer.Answer {
 }
 
 /// Check if location given by 2 corners has a tilted tree square
-fn check_tilted_loc(map: TreeMap, rows: Int, cols: Int, c1: Coord, c2: Coord) -> Bool {
+fn check_tilted_loc(
+  map: TreeMap,
+  rows: Int,
+  cols: Int,
+  c1: Coord,
+  c2: Coord,
+) -> Bool {
   let in_bounds = fn(coord: Coord) {
     coord.0 >= 0 && coord.0 < rows && coord.1 >= 0 && coord.1 < cols
   }
@@ -88,7 +99,10 @@ fn check_tilted_loc(map: TreeMap, rows: Int, cols: Int, c1: Coord, c2: Coord) ->
   let c3 = #(c1.0 + dc, c1.1 - dr)
   let c4 = #(c2.0 + dc, c2.1 - dr)
 
-  in_bounds(c3) && in_bounds(c4) && dict.has_key(map, c3) && dict.has_key(map, c4)
+  in_bounds(c3)
+  && in_bounds(c4)
+  && dict.has_key(map, c3)
+  && dict.has_key(map, c4)
 }
 
 pub fn part2(input: String) -> answer.Answer {
@@ -96,12 +110,14 @@ pub fn part2(input: String) -> answer.Answer {
   let #(rows, cols) = dims(input)
   let tree_coords = dict.keys(map)
 
-
   let tree_pairs = {
     use c1 <- list.flat_map(tree_coords)
     use c2 <- list.filter_map(tree_coords)
     // Ensure that corners are different and second is down-right of first
-    use <- bool.guard(when: c1 == c2 || c1.0 >= c2.0 || c1.1 > c2.1, return: Error(Nil))
+    use <- bool.guard(
+      when: c1 == c2 || c1.0 >= c2.0 || c1.1 > c2.1,
+      return: Error(Nil),
+    )
     Ok(#(c1, c2))
   }
   {

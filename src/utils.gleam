@@ -1,8 +1,8 @@
-import gleam/int
-import gleam/string
-import gleam/list
 import gleam/dict.{type Dict}
-import gleam/option.{Some, None}
+import gleam/int
+import gleam/list
+import gleam/option.{None, Some}
+import gleam/string
 
 pub fn lines(input: String) -> List(String) {
   input |> string.trim_end |> string.split(on: "\n")
@@ -24,7 +24,7 @@ pub fn counts_dict(items: List(a)) -> Dict(a, Int) {
 }
 
 pub fn range(from start: Int, to end: Int) -> List(Int) {
-  int.range(from: end-1, to: start-1, with: [], run: list.prepend)
+  int.range(from: end - 1, to: start - 1, with: [], run: list.prepend)
 }
 
 pub fn enumerate(list: List(a)) -> List(#(Int, a)) {
