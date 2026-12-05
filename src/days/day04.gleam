@@ -15,12 +15,12 @@ fn check_length(barcode: String, len: Int) -> Bool {
     let key = int.modulo(idx, len)
 
     case dict.get(map, key) {
-      Ok(c) if c == char -> Ok(map)
       // Char matches earlier char
-      Ok(_) -> Error(Nil)
+      Ok(c) if c == char -> Ok(map)
       // Char does not match earlier char
-      Error(_) -> Ok(dict.insert(map, key, char))
+      Ok(_) -> Error(Nil)
       // Nothing seen yet for this idx
+      Error(_) -> Ok(dict.insert(map, key, char))
     }
   }
   |> result.is_ok()
