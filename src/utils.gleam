@@ -1,7 +1,7 @@
 import gleam/dict.{type Dict}
 import gleam/int
 import gleam/list
-import gleam/option.{None, Some}
+import gleam/option.{type Option, None, Some}
 import gleam/string
 
 pub fn lines(input: String) -> List(String) {
@@ -29,4 +29,18 @@ pub fn range(from start: Int, to end: Int) -> List(Int) {
 
 pub fn enumerate(list: List(a)) -> List(#(Int, a)) {
   list.index_map(list, fn(item, idx) { #(idx, item) })
+}
+
+pub fn unwrap_opt(from x: Option(a)) -> a {
+  case x {
+    Some(x) -> x
+    None -> panic as "Unwrapped option with None value"
+  }
+}
+
+pub fn unwrap_result(from x: Result(a, Nil)) -> a {
+  case x {
+    Ok(x) -> x
+    Error(_) -> panic as "Unwrapped result with Error value"
+  }
 }
