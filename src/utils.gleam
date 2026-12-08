@@ -44,3 +44,12 @@ pub fn unwrap_result(from x: Result(a, Nil)) -> a {
     Error(_) -> panic as "Unwrapped result with Error value"
   }
 }
+
+pub fn to_int(from s: String) -> Int {
+  // Strip leading + if it is there
+  let s = string.remove_prefix(s, "+")
+  case int.parse(s) {
+    Ok(x) -> x
+    Error(_) -> panic as "Tried to parse invalid string to int"
+  }
+}
