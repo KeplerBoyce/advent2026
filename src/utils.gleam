@@ -53,3 +53,10 @@ pub fn to_int(from s: String) -> Int {
     Error(_) -> panic as "Tried to parse invalid string to int"
   }
 }
+
+pub fn combine_results(pair: #(Result(a, Nil), Result(a, Nil))) -> Result(#(a, a), Nil) {
+  case pair {
+    #(Ok(x), Ok(y)) -> Ok(#(x, y))
+    _ -> Error(Nil)
+  }
+}
